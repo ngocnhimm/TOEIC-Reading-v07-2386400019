@@ -1,0 +1,55 @@
+/* Preview scope also covers Radix portals attached directly to body. */
+html[data-reading="v2"] {
+  --primary:#106958; --secondary:#103E3C; --ring:#278970;
+  --border:#dce5df; --input:#cbd9d3; --background:#fff;
+  --foreground:#172f30; --muted-foreground:#516865;
+  --sidebar:#103E3C; --sidebar-foreground:#f5fffa; --sidebar-border:#285451;
+  --sidebar-accent:#24534f; --sidebar-accent-foreground:#fff;
+  --color-blue-50:#e3f4ec; --color-blue-100:#c8eddf; --color-blue-200:#b3e6d4;
+  --color-blue-300:#85c7af; --color-blue-500:#208570; --color-blue-600:#106958;
+  --color-blue-700:#095948; --color-blue-800:#103e3c; --color-blue-900:#0f3936;
+  --color-slate-50:#f5f6ef; --color-slate-100:#eaf0ea; --color-slate-200:#dbe5de;
+  --color-slate-300:#becec4; --color-slate-400:#7b9189; --color-slate-500:#536c65;
+  --color-slate-600:#3f5b53; --color-slate-700:#2e4742; --color-slate-800:#233a38;
+  --color-slate-900:#132f2e; --radius:.875rem; color-scheme:light;
+  font-family:"Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+[data-reading="v2"] [data-slot=sidebar-inner] { background:linear-gradient(165deg,#103e3c,#0c3534); }
+[data-reading="v2"] [data-slot=sidebar-inner] .text-muted-foreground {color:#bcd8cd}
+[data-reading="v2"] [data-slot=sidebar-inner] .bg-blue-600 {background:#ffb679;color:#103e3c}
+[data-reading="v2"] [data-slot=sidebar-menu-button][data-active=true] {background:#d8f3df;color:#103e3c;font-weight:700}
+[data-reading="v2"] [data-slot=sidebar-menu-button][data-size=default] {min-height:44px}
+[data-reading="v2"] [data-slot=sidebar-content] {padding-top:20px}
+[data-reading="v2"] [data-slot=sidebar-inset]>header {border-bottom:1px solid var(--border)}
+[data-reading="v2"] main section.rounded-lg, [data-reading="v2"] main section.rounded-xl,
+[data-reading="v2"] [aria-label="Thống kê đề thi"]>div {box-shadow:0 5px 13px #0d443607;border-radius:18px}
+[data-reading="v2"] h1,[data-reading="v2"] h2 {letter-spacing:-.035em}
+[data-reading="v2"] .reading-banner {
+ position:relative; overflow:hidden; background:#103e3c; color:white;
+ border-radius:22px; padding:clamp(20px,2.5vw,36px); flex-direction:column;align-items:flex-start;gap:24px;
+}
+[data-reading="v2"] .reading-banner::after {
+ content:""; position:absolute; right:2%; top:2%; width:34%; height:96%; background:url('/assets/images/reading-v2.svg') center/contain no-repeat; pointer-events:none;
+}
+[data-reading="v2"] .reading-banner h1 {color:#fff;font-size:clamp(23px,2.1vw,34px);margin:10px 0}
+[data-reading="v2"] .reading-banner p:first-child {font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.17em;color:#9addc4}
+[data-reading="v2"] .reading-banner p:last-child {color:#d0e6de}
+[data-reading="v2"] .reading-banner>div {max-width:65%}
+[data-reading="v2"] .reading-banner a {background:transparent;color:white;border:1px solid #72a09a;min-height:40px}
+[data-reading="v2"] .reading-banner a:last-child {background:#ffb679;color:#103e3c;border-color:#ffb679;font-weight:700}
+[data-reading="v2"] .reading-banner a:hover {background:#d8f3df;color:#103e3c}
+[data-reading="v2"] [aria-label="Thống kê đề thi"] svg {width:36px;height:36px;background:#dff2e9;border-radius:12px;padding:8px}
+[data-reading="v2"] [aria-label="Thống kê đề thi"]>div:nth-child(2) svg {background:#e8ebfc;color:#525299}
+[data-reading="v2"] [aria-label="Thống kê đề thi"]>div:nth-child(3) svg {background:#ffead8;color:#a54f21}
+[data-reading="v2"] [aria-label="Thống kê đề thi"]>div:nth-child(4) svg {background:#e5f2c8;color:#487025}
+[data-reading="v2"] tbody tr:hover {background:#f3faf5}
+[data-reading="v2"] [data-slot=table-head], [data-reading="v2"] thead {background:#edf3ec}
+[data-reading="v2"] .reading-login {background:#f5f6ef;}
+[data-reading="v2"] .reading-login>section:first-child {background:#103e3c url('/assets/images/reading-v2.svg') center 57% / min(77%,53vh) auto no-repeat}
+[data-reading="v2"] .reading-login h1 {font-family:Georgia,serif;font-size:clamp(44px,5vw,70px)}
+[data-reading="v2"] .reading-login .max-w-md {background:white;padding:clamp(20px,3vw,44px);border:1px solid #dce5df;border-radius:24px;box-shadow:0 16px 64px #0d44360b}
+[data-reading="v2"] .reading-login input, [data-reading="v2"] .reading-login button[type=submit] {height:46px}
+@media (max-width:700px){
+ [data-reading="v2"] .reading-banner::after{display:none}
+ [data-reading="v2"] .reading-banner>div{max-width:100%}
+}

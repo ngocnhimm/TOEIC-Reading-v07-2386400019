@@ -1,0 +1,86 @@
+erDiagram
+    user ||--o{ exam : creates
+    user ||--o{ attempt : takes
+    exam ||--o{ exam_part : contains
+    exam_part ||--o{ passage : groups
+    exam_part ||--o{ question : contains
+    passage o|--o{ question : contextualizes
+    passage ||--|{ passage_content : contains
+    question ||--|{ answer_option : offers
+    exam ||--o{ attempt : receives
+    attempt ||--|{ attempt_question : records
+    question ||--o{ attempt_question : presented_in
+    answer_option o|--o{ attempt_question : selected_as
+
+    user {
+        uniqueidentifier id PK
+        nvarchar email UK
+        bit is_superuser
+        nvarchar hashed_password
+    }
+    exam {
+        int id PK
+        uniqueidentifier created_by FK
+        nvarchar title
+        varchar author_student_code
+        smallint duration_minutes
+        smallint total_questions
+        varchar status
+    }
+    exam_part {
+        int exam_id PK,FK
+        tinyint part_no PK
+        bit shuffle_questions
+        bit shuffle_options
+    }
+    passage {
+        int id PK
+        int exam_id FK
+        tinyint part_no FK
+        smallint start_question_no
+        smallint end_question_no
+    }
+    passage_content {
+        int id PK
+        int passage_id FK
+        smallint position
+        varchar content_type
+        nvarchar text_content
+        varbinary image_data
+    }
+    question {
+        int id PK
+        int exam_id FK
+        tinyint part_no FK
+        int passage_id FK
+        smallint question_no
+        nvarchar question_text
+        nvarchar hint
+        nvarchar explanation
+        bit shuffle_options_override
+    }
+    answer_option {
+        int question_id PK,FK
+        char option_label PK
+        nvarchar option_text
+        bit is_correct
+    }
+    attempt {
+        int id PK
+        int exam_id FK
+        uniqueidentifier student_id FK
+        datetime2 deadline_at
+        varchar status
+        smallint correct_count
+        smallint wrong_count
+        smallint skipped_count
+    }
+    attempt_question {
+        int attempt_id PK,FK
+        int question_id PK,FK
+        int exam_id FK
+        smallint display_order
+        char option_order
+        char selected_option_label FK
+        bit is_correct
+    }
